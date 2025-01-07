@@ -1,0 +1,32 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/~
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# redactor
+/.idea
+/.nova
+/.fleet
+/.vs
+
+# production
+/_site
+/build
+
+# misc
+.DS_Store
+.env
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+yarn.lock
+
+package-lock.json
+.eslintcache
