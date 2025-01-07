@@ -22,7 +22,9 @@ export default function Books() {
             <thead>
             <tr>
                 <IdColumn/>
-                <Column sort="name.de"><FormattedMessage id="NAME"/></Column>
+                <Column sort="name.en"><FormattedMessage id="NAME"/></Column>
+                <Column sort="issn"><FormattedMessage id="ISSN"/></Column>
+                <Column sort="isbn"><FormattedMessage id="ISBN"/></Column>
                 <ActionsColumn/>
             </tr>
             </thead>
@@ -30,6 +32,8 @@ export default function Books() {
                 render={row => <tr key={row.id}>
                     <td className="min text-center">{row.id}</td>
                     <td><LanguageSpan text={row.name}/></td>
+                    <td>{row.issn}</td>
+                    <td>{row.isbn}</td>
                     <CRUDActions
                         id={row.id}
                         edit

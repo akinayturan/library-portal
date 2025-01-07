@@ -2,6 +2,7 @@ import React, {useMemo} from 'react';
 import {ApiSelect, CreateSelect, Relative} from "react-admin-base-bootstrap";
 import {ADMIN, useCheckRole, useUser} from "../providers/UserProvider";
 import UserEntity from "../pages/User/UserEntity";
+import BookEntity from "../pages/Book/BookEntity.jsx";
 
 export function LanguageSelect(props) {
     return <ApiSelect url="/language" {...props}>
@@ -16,7 +17,14 @@ export const UserRoles = {
     '512': 'Admin',
     '256': 'Manager',
 };
-
+export function BookSelect(props) {
+    return <AutoSelect
+        role={ADMIN }
+        Component={BookEntity}
+        url="/book"
+        {...props}
+    />;
+}
 export function useUserRoles() {
     const user = useUser();
 
