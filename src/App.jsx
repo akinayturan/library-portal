@@ -1,4 +1,4 @@
-import './App.scss';
+import './App.css';
 
 import {App, Authorized, AuthProvider, ForgotPasswordRoute, LoginRoute, NotAuthorized} from 'react-admin-base';
 import {Login, MainLayout, Reset} from 'react-admin-base-falcon';

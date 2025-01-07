@@ -1,6 +1,5 @@
 import React, {useContext} from 'react';
 import {useFetch} from "react-admin-base";
-import NotEnabledWarning from "../components/NotEnabledWarning";
 import Themes from "react-admin-base-falcon/lib/esm/Themes";
 
 const UserContext = React.createContext();
@@ -20,13 +19,6 @@ export function UserProvider({children}) {
 
     if (!user)
         return null;
-
-    if (user.company && !user.company.enabled)
-        return <Themes>
-            <UserContext.Provider value={user}>
-                <NotEnabledWarning />
-            </UserContext.Provider>
-        </Themes>;
 
     return <UserContext.Provider value={user}>
         {children}

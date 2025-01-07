@@ -1,5 +1,4 @@
 import {useReducer} from "react";
-import CompanyEntity from "../pages/Company/CompanyEntity";
 import {ACCOUNTANT, ADMIN, useCheckRole} from "../providers/UserProvider";
 
 export default function ComponentLink({component, id, children}) {
@@ -15,18 +14,4 @@ export default function ComponentLink({component, id, children}) {
             {children}
         </a>
     </>;
-}
-
-export function CompanySpan({value}) {
-    const hasRole = useCheckRole();
-
-    if (!value)
-        return <>-</>;
-
-    if (!hasRole(ADMIN | ACCOUNTANT))
-        return value.name;
-
-    return <ComponentLink component={CompanyEntity} id={value.id}>
-        {value.name}
-    </ComponentLink>
 }

@@ -19,7 +19,7 @@ export default function LanguageProvider({children}) {
                 priority: b.priority,
                 language_code: b.language_code,
                 icon: b.icon && b.icon.access_url,
-                url: b.precompiled_json && b.precompiled_json.access_url
+                url: b.precompiled_json && b.precompiled_json.access_url && (import.meta.env.VITE_ENDPOINT.replace(/\/$/, '') + b.precompiled_json.access_url)
             }
         }), {}), [languages]);
 

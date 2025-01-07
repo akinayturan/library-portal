@@ -5,14 +5,19 @@ import {ACCOUNTANT, ADMIN, MANAGER, useCheckRole} from "./providers/UserProvider
 
 export const SuperMenuItems = [
     {
-        title: 'LIBS',
-        icon: 'fas fa-books',
-        to: '/lib',
+        title: 'BORROWS',
+        icon: 'fas fa-book-open-reader',
+        to: '/borrow',
     },
     {
         title: 'BOOKS',
         icon: 'fas fa-book',
         to: '/book',
+    },
+    {
+        title: 'MEMBERS',
+        icon: 'fas fa-graduation-cap',
+        to: '/member',
     },
     {
         title: 'USERS',

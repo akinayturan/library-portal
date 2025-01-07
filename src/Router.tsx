@@ -9,7 +9,8 @@ import Languages from "./pages/Language/Languages";
 import MailTemplates from "./pages/MailTemplate/MailTemplates";
 
 import Books from "./pages/Book/Books";
-import Libs from "./pages/Lib/Libs";
+import Borrows from "./pages/Borrow/Borrows";
+import Members from './pages/Member/Members';
 
 export default function Router() {
     const hasRole = useCheckRole();
@@ -19,7 +20,8 @@ export default function Router() {
         {hasRole(ADMIN) && <Route path="/user/*" element={<Users/>}/>}
         <Route path="/profile" element={<ProfileEdit/>}/>
         {hasRole(ADMIN) && <Route path="/book/*" element={<Books/>}/>}
-        {hasRole(ADMIN) && <Route path="/lib/*" element={<Libs/>}/>}
+        {hasRole(ADMIN) && <Route path="/member/*" element={<Members/>}/>}
+        {hasRole(ADMIN) && <Route path="/borrow/*" element={<Borrows/>}/>}
 
         {hasRole(ADMIN) && <Route path="/mail-template/*" element={<MailTemplates/>}/>}
         <Route path="*" element={<Navigate to="/user" replace/>}/>

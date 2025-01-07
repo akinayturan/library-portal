@@ -3,6 +3,7 @@ import {ApiSelect, CreateSelect, Relative} from "react-admin-base-bootstrap";
 import {ADMIN, useCheckRole, useUser} from "../providers/UserProvider";
 import UserEntity from "../pages/User/UserEntity";
 import BookEntity from "../pages/Book/BookEntity.jsx";
+import MemberEntity from '../pages/Member/MemberEntity';
 
 export function LanguageSelect(props) {
     return <ApiSelect url="/language" {...props}>
@@ -17,14 +18,43 @@ export const UserRoles = {
     '512': 'Admin',
     '256': 'Manager',
 };
+
+export function BookLabel({ row }) {
+  return <div>
+    {row.name} <b>({row.author})</b><br />
+    <b>{row.isbn}</b>
+  </div>;
+}
+
 export function BookSelect(props) {
     return <AutoSelect
         role={ADMIN }
         Component={BookEntity}
         url="/book"
         {...props}
-    />;
+    >
+    {row => <BookLabel row={row} />}
+    </AutoSelect>;
 }
+
+export function MemberLabel({ row }) {
+  return <div>
+    {row.name}<br />
+    <b>{row.email}</b>
+  </div>;
+}
+
+export function MemberSelect(props) {
+    return <AutoSelect
+        role={ADMIN}
+        Component={MemberEntity}
+        url="/member"
+        {...props}
+    >
+      {row => <MemberLabel row={row} />}
+    </AutoSelect>;
+}
+
 export function useUserRoles() {
     const user = useUser();
 

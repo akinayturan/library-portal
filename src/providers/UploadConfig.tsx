@@ -1,88 +1,95 @@
 import React, {useCallback} from 'react';
 import {UploadProvider, useAuth} from "react-admin-base";
-import * as SparkMD5 from 'spark-md5';
+import {Relative} from 'react-admin-base-bootstrap';
 
-function computeChecksumMd5(file) {
-    return new Promise<string>((resolve, reject) => {
-        const chunkSize = 2097152; // Read in chunks of 2MB
-        const spark = new SparkMD5.ArrayBuffer();
-        const fileReader = new FileReader();
+const photo_ext = ["png", "jpg", "jpeg", "svg", "heic"];
+const pdf_ext = ["pdf"];
 
-        let cursor = 0; // current cursor in file
-
-        fileReader.onerror = function () {
-            reject('MD5 computation failed - error reading the file');
-        };
-
-        function processChunk(chunk_start) {
-            const chunk_end = Math.min(file.size, chunk_start + chunkSize);
-            fileReader.readAsArrayBuffer(file.slice(chunk_start, chunk_end));
-        }
-
-        fileReader.onload = function (e) {
-            spark.append(e.target.result);
-            cursor += chunkSize;
-
-            if (cursor < file.size) {
-                processChunk(cursor);
-            } else {
-                resolve(btoa(spark.end(true)));
-
-                // If you prefer the hexdigest form (looking like
-                // '7cf530335b8547945f1a48880bc421b2'), replace the above line with:
-                // resolve(spark.end());
-            }
-        };
-
-        processChunk(0);
-    });
+function is_photo(name) {
+    const sp = (name || '').split('.');
+    return photo_ext.indexOf((sp[sp.length - 1] || '').toLowerCase()) !== -1;
 }
 
-const fields = ['id', 'access_url', 'name', 'size'];
+function is_iframe(name) {
+    const sp = (name || '').split('.');
+    return pdf_ext.indexOf((sp[sp.length - 1] || '').toLowerCase()) !== -1;
+}
+
+export function Preview({value}) {
+    const name = value.$name || value.name;
+    const src = value.$src || value.$blob_url || value.access_url;
+
+    if (is_photo(name)) {
+        return <div className="mt-2">
+            <Relative>
+                <img src={src} style={{maxHeight: '150px', maxWidth: '100%'}} alt={name}/>
+            </Relative>
+        </div>;
+    } else if (is_iframe(name)) {
+        return <div className="mt-2">
+            <Relative>
+                <iframe title={name} style={{maxHeight: '150px', maxWidth: '100%'}} src={src}/>
+            </Relative>
+        </div>;
+    }
+
+    return null;
+}
+
+
+export function JustPreview({value}) {
+    const name = value.$name || value.name;
+    const src = value.access_url || value.$src || value.$blob_url;
+
+    if (is_photo(name)) {
+        return <div className="mt-2">
+            <Relative>
+                <img src={import.meta.env.VITE_ENDPOINT?.replace(/\/$/g, '') + src} style={{maxHeight: '150px', maxWidth: '100%'}} alt={name}/>
+            </Relative>
+        </div>;
+    } else if (is_iframe(name)) {
+        return <div className="mt-2">
+            <Relative>
+                <iframe title={name} style={{maxHeight: '150px', maxWidth: '100%'}} src={import.meta.env.VITE_ENDPOINT?.replace(/\/$/g, '') + src}/>
+            </Relative>
+        </div>;
+    }
+
+    return null;
+}
 
 export default function UploadConfig({children}) {
-    const [api] = useAuth();
+    const [api, isLoggedIn] = useAuth();
+    const axios = (isLoggedIn ? api.tokenized : api.free);
 
-    const uploader = useCallback(async function (name, blob, contentType, abort, progress) {
+    const uploader = useCallback(async function (name, blob, contentType, signal, progress) {
         try {
-            const hash = await computeChecksumMd5(blob);
-
-            const ticketResponse = await api.tokenized.put('/file/' + encodeURIComponent(name) + '/start?hash=' + encodeURIComponent(hash));
-            console.log(ticketResponse);
-            if (ticketResponse.status === 201) {
-                return ticketResponse.data;
-            }
-
-            const ticket = ticketResponse.data;
-            await api.free.put(ticket.upload_url, blob, {
-                headers: {
-                    'Content-Type': contentType,
-                    'x-ms-date': (new Date() as any).toGMTString(),
-                    'x-ms-version': '2020-04-08',
-                    'x-ms-blob-type': 'BlockBlob'
-                },
+            var data = await axios.put('/file/' + encodeURIComponent(name), blob, {
+                headers: {'Content-Type': contentType},
                 onUploadProgress: function (progressEvent) {
                     progress(progressEvent.loaded / progressEvent.total);
                 },
-                signal: abort
+                signal
             });
 
-            let data = await api.tokenized.delete(ticket.complete_url);
+            let file = data.data;
 
-            return data.data;
+            file.access_url = (import.meta.env.VITE_ENDPOINT || '').replace(/\/$/, '') + data.data.access_url;
+
+            return file;
         } catch (e) {
+          console.error(e);
             //  if (!Axios.isCancel(e)) {
             //     console.error('Hata olustu, tekrar deneniyor..', e);
             //} else {
-            // console.log("Iptal edildi");
+            console.log("Es wird abgesagt");
             // }
 
             throw e;
         }
-    }, [api]);
+    }, [axios]);
 
-    return <UploadProvider uploader={uploader} fields={fields}>
+    return <UploadProvider uploader={uploader} preview={Preview}>
         {children}
     </UploadProvider>
 }
-
