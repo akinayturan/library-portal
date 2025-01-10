@@ -2,10 +2,13 @@ import {ActionsColumn, Column, CRUD, CRUDActions, ExcelExportButton, IdColumn, R
 import {Breadcrumb} from 'react-admin-base-falcon';
 import PublisherEntity from "./PublisherEntity.jsx";
 import React from "react";
-import {LanguageSpan} from "../../components/LanguageInput";
 import {FormattedMessage} from "react-intl";
 
 export default function Publishers() {
+    const defaultParams = {
+        sort: 'name',
+        desc: true
+    };
     return <Breadcrumb
         title={<FormattedMessage id="PUBLISHER"/>}
         data={
@@ -17,11 +20,11 @@ export default function Publishers() {
             ]
         }
     >
-        <CRUD url="/publisher" Component={PublisherEntity}>
+        <CRUD url="/publisher" Component={PublisherEntity} defaultParams={defaultParams}>
             <thead>
             <tr>
                 <IdColumn/>
-                <Column sort="name.de"><FormattedMessage id="NAME"/></Column>
+                <Column sort="name"><FormattedMessage id="NAME"/></Column>
                 <ActionsColumn/>
             </tr>
             </thead>
