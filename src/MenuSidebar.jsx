@@ -47,17 +47,17 @@ export const SuperMenuItems = [
                 icon: 'fas fa-list',
             },
             {
-                title: 'Barcodes',
+                title: 'BARCODES',
                 to: '/barcode',
                 icon: 'fas fa-barcode',
             },
             {
-                title: 'Publisher',
+                title: 'PUBLISHER',
                 to: '/publisher',
                 icon: 'fab fa-creative-commons',
             },
             {
-                title: 'BookLanguage',
+                title: 'BOOK_LANGUAGES',
                 to: '/book_language',
                 icon: 'fas fa-globe',
             },

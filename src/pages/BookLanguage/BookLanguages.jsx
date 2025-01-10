@@ -7,12 +7,12 @@ import {FormattedMessage} from "react-intl";
 
 export default function BookLanguages() {
     return <Breadcrumb
-        title={<FormattedMessage id="BOOKLANGUAGE"/>}
+        title={<FormattedMessage id="BOOK_LANGUAGES"/>}
         data={
             [
                 {
                     href: '/book_language',
-                    name: <FormattedMessage id="BOOKLANGUAGE"/>
+                    name: <FormattedMessage id="BOOK_LANGUAGES"/>
                 }
             ]
         }
