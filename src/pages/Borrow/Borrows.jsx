@@ -22,7 +22,7 @@ export function MemberFilter(props) {
 
 export function BookFilter(props) {
     const [bookId, setBookId] = useFilterParam('bookId');
-    const [book] = useFetch(bookId && ('/member/' + bookId));
+    const [book] = useFetch(bookId && ('/book/' + bookId));
 
     return <MemberSelect
         value={book}
