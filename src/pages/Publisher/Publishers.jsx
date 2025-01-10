@@ -7,7 +7,7 @@ import {FormattedMessage} from "react-intl";
 export default function Publishers() {
     const defaultParams = {
         sort: 'name',
-        desc: true
+        desc: false
     };
     return <Breadcrumb
         title={<FormattedMessage id="PUBLISHER"/>}
