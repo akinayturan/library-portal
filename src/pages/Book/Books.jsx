@@ -26,6 +26,7 @@ export default function Books() {
               <Column sort="author"><FormattedMessage id="AUTHOR"/></Column>
               <Column sort="issn"><FormattedMessage id="ISSN"/></Column>
               <Column sort="isbn"><FormattedMessage id="ISBN"/></Column>
+              <Column sort="qty"><FormattedMessage id="QTY"/></Column>
               <Column sort="active_borrow_count"><FormattedMessage id="ACTIVE_BORROW_COUNT"/></Column>
               <ActionsColumn/>
           </tr>
@@ -37,6 +38,7 @@ export default function Books() {
                   <td>{row.author}</td>
                   <td>{row.issn}</td>
                   <td>{row.isbn}</td>
+                  <td>{row.qty}</td>
                   <td><Link to={`/borrow?bookId=${row.id}`}>{row.active_borrow_count}</Link></td>
                   <CRUDActions
                       id={row.id}
