@@ -81,6 +81,15 @@ export default function BookEntity({url, onReload, id}) {
                       />
                   </Field>
               </Col>
+              <Col>
+                  <Field translate="QTY" type="numeric">
+                      <Input
+                          type="number"
+                          value={data.qty || ''}
+                          onChange={a => setData({qty: a.currentTarget.value})}
+                      />
+                  </Field>
+              </Col>
           </Row>
 
           <Row>
