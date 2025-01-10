@@ -3,7 +3,7 @@ import { Col, FormGroup, Label, Row } from 'reactstrap';
 import {Breadcrumb} from 'react-admin-base-falcon';
 import BorrowEntity from "./BorrowEntity.jsx";
 import {FormattedMessage} from "react-intl";
-import { BookLabel, MemberLabel, MemberSelect } from '../../components/Selects.jsx';
+import {BookLabel, BookSelect, MemberLabel, MemberSelect} from '../../components/Selects.jsx';
 import ActiveFilterButton from '../../components/ActiveFilterButton.jsx';
 import { useFetch } from 'react-admin-base';
 import { useCustomDefParams, useFilterParam } from '../../components/useFilterParam.jsx';
@@ -24,7 +24,7 @@ export function BookFilter(props) {
     const [bookId, setBookId] = useFilterParam('bookId');
     const [book] = useFetch(bookId && ('/book/' + bookId));
 
-    return <MemberSelect
+    return <BookSelect
         value={book}
         onChange={a => setBookId(a && a.id)}
         {...props}
