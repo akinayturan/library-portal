@@ -85,7 +85,7 @@ export default function BookEntity({url, onReload, id}) {
 
           <Row>
               <Col>
-                  <Field translate="BARCODE" type="required">
+                  <Field translate="BARCODE">
                       <BarcodeSelect
                           value={data.barcode}
                           onChange={barcode => setData({barcode})}
@@ -93,7 +93,7 @@ export default function BookEntity({url, onReload, id}) {
                   </Field>
               </Col>
               <Col>
-                  <Field translate="CATEGORY" type="required">
+                  <Field translate="CATEGORY">
                       <CategorySelect
                           value={data.category}
                           onChange={category => setData({category})}
@@ -104,7 +104,7 @@ export default function BookEntity({url, onReload, id}) {
 
           <Row>
               <Col>
-                  <Field translate="PUBLISHER" type="required">
+                  <Field translate="PUBLISHER">
                       <PublisherSelect
                           value={data.publisher}
                           onChange={publisher => setData({publisher})}
