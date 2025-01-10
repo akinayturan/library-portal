@@ -31,7 +31,7 @@ export default function MailTemplates() {
             <RowRenderer
                 render={row => <tr key={row.id}>
                     <td className="min text-center">{row.id}</td>
-                    <td className="text-center">{row.enabled ? 'Yes' : 'No'}</td>
+                    <td className="text-center">{row.enabled ? <FormattedMessage id="ENABLED"/> : <FormattedMessage id="DISABLED"/>}</td>
                     <td>{row.name}</td>
                     <Actions
                         edit={user.type === 512 && ("/mail-template/" + row.id + '/edit')}

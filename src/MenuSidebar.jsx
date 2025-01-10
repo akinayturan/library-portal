@@ -25,7 +25,7 @@ export const SuperMenuItems = [
         role: ADMIN | MANAGER | ACCOUNTANT,
         children: [
             {
-                title: 'USER',
+                title: 'USERS',
                 to: '/user',
                 icon: 'fas fa-users',
             },
