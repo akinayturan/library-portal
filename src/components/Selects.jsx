@@ -4,6 +4,11 @@ import {ADMIN, useCheckRole, useUser} from "../providers/UserProvider";
 import UserEntity from "../pages/User/UserEntity";
 import BookEntity from "../pages/Book/BookEntity.jsx";
 import MemberEntity from '../pages/Member/MemberEntity';
+import CategoryEntity from '../pages/Category/CategoryEntity';
+import {LanguageSpan} from "./LanguageInput.jsx";
+import BarcodeEntity from "../pages/Barcode/BarcodeEntity.jsx";
+import BookLanguageEntity from '../pages/BookLanguage/BookLanguageEntity';
+import PublisherEntity from '../pages/Publisher/PublisherEntity';
 
 export function LanguageSelect(props) {
     return <ApiSelect url="/language" {...props}>
@@ -111,5 +116,54 @@ export function UserSelect(props) {
         {...props}
         >
         { row => <><b>{row.first_name} {row.last_name}</b> ({row.email})</> }
+    </AutoSelect>;
+}
+
+
+export function CategorySelect(props) {
+    return <AutoSelect
+        role={ADMIN}
+        Component={CategoryEntity}
+        url="/category"
+        filterOption={_ => true}
+        {...props}
+    >
+        { row => <LanguageSpan text={row.name} /> }
+    </AutoSelect>;
+}
+
+export function BarcodeSelect(props) {
+    return <AutoSelect
+        role={ADMIN}
+        Component={BarcodeEntity}
+        url="/barcode"
+        filterOption={_ => true}
+        {...props}
+    >
+        { row => <LanguageSpan text={row.name} /> }
+    </AutoSelect>;
+}
+
+export function BookLanguageSelect(props) {
+    return <AutoSelect
+        role={ADMIN}
+        Component={BookLanguageEntity}
+        url="/book_language"
+        filterOption={_ => true}
+        {...props}
+    >
+        { row => <LanguageSpan text={row.name} /> }
+    </AutoSelect>;
+}
+
+export function PublisherSelect(props) {
+    return <AutoSelect
+        role={ADMIN}
+        Component={PublisherEntity}
+        url="/publisher"
+        filterOption={_ => true}
+        {...props}
+    >
+        { row => <> {row.name} </> }
     </AutoSelect>;
 }

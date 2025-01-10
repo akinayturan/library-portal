@@ -1,10 +1,12 @@
 import React from 'react';
-import {Col, Input, ModalBody, Row} from "reactstrap";
+import {Col, FormGroup, Input, ModalBody, Row} from "reactstrap";
 import {useEntity} from "react-admin-base";
-import {ModalEntityEditor} from "react-admin-base-bootstrap";
+import {CheckBox, ModalEntityEditor} from "react-admin-base-bootstrap";
 import {Field} from "../../components/Field";
 import LanguageTab from "../../components/LanguageTab";
 import LanguageInput from "../../components/LanguageInput";
+import {BarcodeSelect, BookLanguageSelect, CategorySelect, PublisherSelect} from "../../components/Selects.jsx";
+import { FormattedMessage } from 'react-intl';
 
 export default function BookEntity({url, onReload, id}) {
     const entity = useEntity('/book', id, {enabled: true});
@@ -50,6 +52,75 @@ export default function BookEntity({url, onReload, id}) {
                   </Field>
               </Col>
           </Row>
+
+          <Row>
+              <Col>
+                  <Field translate="BOOK_LOCATION">
+                      <Input
+                          type="text"
+                          value={data.location || ''}
+                          onChange={a => setData({location: a.currentTarget.value || null})}
+                      />
+                  </Field>
+              </Col>
+              <Col>
+                  <Field translate="BOOK_FIXTURE">
+                      <Input
+                          type="text"
+                          value={data.fixture || ''}
+                          onChange={a => setData({fixture: a.currentTarget.value})}
+                      />
+                  </Field>
+              </Col>
+              <Col>
+                  <Field translate="BOOK_PAGE_COUNT">
+                      <Input
+                          type="text"
+                          value={data.page_count || ''}
+                          onChange={a => setData({page_count: a.currentTarget.value})}
+                      />
+                  </Field>
+              </Col>
+          </Row>
+
+          <Row>
+              <Col>
+                  <Field translate="BARCODE" type="required">
+                      <BarcodeSelect
+                          value={data.barcode}
+                          onChange={barcode => setData({barcode})}
+                      />
+                  </Field>
+              </Col>
+              <Col>
+                  <Field translate="CATEGORY" type="required">
+                      <CategorySelect
+                          value={data.category}
+                          onChange={category => setData({category})}
+                      />
+                  </Field>
+              </Col>
+          </Row>
+
+          <Row>
+              <Col>
+                  <Field translate="PUBLISHER" type="required">
+                      <PublisherSelect
+                          value={data.publisher}
+                          onChange={publisher => setData({publisher})}
+                      />
+                  </Field>
+              </Col>
+              <Col>
+                  <Field translate="BOOK_LANGUAGE" type="required">
+                      <BookLanguageSelect
+                          value={data.book_language}
+                          onChange={book_language => setData({book_language})}
+                      />
+                  </Field>
+              </Col>
+          </Row>
+
           <Row>
               <Col>
                   <Field translate="ISBN">
@@ -69,8 +140,6 @@ export default function BookEntity({url, onReload, id}) {
                       />
                   </Field>
               </Col>
-          </Row>
-          <Row>
               <Col>
                   <Field translate="EAN">
                       <Input
@@ -80,16 +149,44 @@ export default function BookEntity({url, onReload, id}) {
                       />
                   </Field>
               </Col>
+          </Row>
+
+          <Row>
               <Col>
-                  <Field translate="BARCODE">
-                      <Input
-                          type="text"
-                          value={data.barcode || ''}
-                          onChange={a => setData({barcode: a.currentTarget.value})}
-                      />
-                  </Field>
+                  <FormGroup>
+                      <CheckBox
+                          id="photocopy"
+                          checked={!!data.photocopy}
+                          onChange={a => setData({photocopy: !data.photocopy})}
+                      >
+                          <FormattedMessage id="PHOTOCOPY" />
+                      </CheckBox>
+                  </FormGroup>
+              </Col>
+              <Col>
+                  <FormGroup>
+                      <CheckBox
+                          id="loan"
+                          checked={!!data.loan}
+                          onChange={a => setData({loan: !data.loan})}
+                      >
+                          <FormattedMessage id="LOAN" />
+                      </CheckBox>
+                  </FormGroup>
+              </Col>
+              <Col>
+                  <FormGroup>
+                      <CheckBox
+                          id="vip"
+                          checked={!!data.vip}
+                          onChange={a => setData({vip: !data.vip})}
+                      >
+                          <FormattedMessage id="VIP" />
+                      </CheckBox>
+                  </FormGroup>
               </Col>
           </Row>
+
       </ModalBody>
     </ModalEntityEditor>;
 }

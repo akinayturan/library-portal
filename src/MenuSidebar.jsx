@@ -42,6 +42,26 @@ export const SuperMenuItems = [
         role: ADMIN,
         children: [
             {
+                title: 'CATEGORIES',
+                to: '/category',
+                icon: 'fas fa-list',
+            },
+            {
+                title: 'Barcodes',
+                to: '/barcode',
+                icon: 'fas fa-barcode',
+            },
+            {
+                title: 'Publisher',
+                to: '/publisher',
+                icon: 'fab fa-creative-commons',
+            },
+            {
+                title: 'BookLanguage',
+                to: '/book_language',
+                icon: 'fas fa-globe',
+            },
+            {
                 title: 'LANGUAGE',
                 to: '/language',
                 icon: 'fas fa-language',
