@@ -12,12 +12,17 @@ on:
     tags:
       - 'v*'
 
+permissions:
+  contents: write
+
 jobs:
   release:
-    runs-on: robinsoft
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout the project
-        uses: https://gitea.com/actions/checkout@v6
+        uses: actions/checkout@v6
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
       - name: Extract Version from Tag
         run: |
           REF="${{ github.ref }}"
@@ -30,7 +35,15 @@ jobs:
         run: bun install --no-save
       - name: Build project
         run: bun --bun run build
+      - name: Configure SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
       - name: Deploy project
         run: tar -cf - -C ./dist . | ssh library@y.robinsoft.org 'deploy-app portal ${{ env.VERSION }}'
       - name: Create release
-        uses: https://gitea.com/actions/gitea-release-action@v1
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
