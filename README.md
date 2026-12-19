@@ -89,7 +89,14 @@ src/
 npm run build
 ```
 
-The production build is written to `build/` and is configured with the `/admin/` base path. Pushing a `v*` tag triggers the deployment workflow (see `.github/workflows/deploy.yml` on GitHub or `.gitea/workflows/deploy.yml` on the Gitea remote), which sets the production environment variables, installs with Bun, and deploys the built application.
+The production build is written to `build/` and is configured with the `/admin/` base path. Pushing a `v*` tag triggers the deployment workflow (`.github/workflows/deploy.yml`), which sets the production environment variables, installs with Bun, and deploys the built application.
+
+Required repository secrets (Settings → Secrets and variables → Actions):
+
+| Secret | Description |
+| --- | --- |
+| `DEPLOY_SSH_KEY` | Private SSH key authorized to run `deploy-app` on `y.robinsoft.org` |
+| `DEPLOY_KNOWN_HOSTS` | `known_hosts` entries for `y.robinsoft.org` |
 
 ## Related Projects
 
