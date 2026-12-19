@@ -11,10 +11,8 @@ export default defineConfig({
         dedupe: ['react-router', 'react-router-dom', 'react-intl'],
         alias: [
             {
-                find: /^~.+/,
-                replacement: (val) => {
-                    return val.replace(/^~/, "");
-                },
+                find: /^~/,
+                replacement: "",
             },
         ],
     },

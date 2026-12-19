@@ -42,7 +42,7 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
       - name: Deploy project
-        run: tar -cf - -C ./dist . | ssh library@y.robinsoft.org 'deploy-app portal ${{ env.VERSION }}'
+        run: tar -cf - -C ./build . | ssh library@y.robinsoft.org 'deploy-app portal ${{ env.VERSION }}'
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
