@@ -1,5 +1,5 @@
 import {ActionsColumn, Column, CRUD, CRUDActions, ExcelExportButton, IdColumn, RowRenderer} from 'react-admin-base-bootstrap';
-import {Breadcrumb} from 'react-admin-base-falcon';
+import {Breadcrumb} from 'react-admin-base-tabler';
 import BookEntity from "./BookEntity.jsx";
 import React from "react";
 import {LanguageSpan} from "../../components/LanguageInput";

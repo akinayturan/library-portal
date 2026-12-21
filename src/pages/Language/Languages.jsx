@@ -1,5 +1,5 @@
 import {Actions, ActionsColumn, BootstrapDataTable, Column, ExcelExportButton, IdColumn, Relative, RowRenderer} from "react-admin-base-bootstrap";
-import {Breadcrumb} from 'react-admin-base-falcon';
+import {Breadcrumb} from 'react-admin-base-tabler';
 import React from 'react';
 import LanguageEntity from "./LanguageEntity";
 import {useUser} from "../../providers/UserProvider";

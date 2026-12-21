@@ -1,6 +1,5 @@
 import React, {useContext} from 'react';
 import {useFetch} from "react-admin-base";
-import Themes from "react-admin-base-falcon/lib/esm/Themes";
 
 const UserContext = React.createContext();
 

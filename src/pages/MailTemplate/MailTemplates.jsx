@@ -1,5 +1,5 @@
 import {Actions, ActionsColumn, Column, CRUD, IdColumn, RowRenderer} from 'react-admin-base-bootstrap';
-import {Breadcrumb} from 'react-admin-base-falcon';
+import {Breadcrumb} from 'react-admin-base-tabler';
 import {useUser} from '../../providers/UserProvider';
 import MailTemplateEntity from "./MailTemplateEntity";
 import {FormattedMessage} from "react-intl";

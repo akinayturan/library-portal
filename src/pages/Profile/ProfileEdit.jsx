@@ -2,7 +2,7 @@ import React from 'react';
 import {Card, CardBody, Col, Input, Row} from "reactstrap";
 import {useEntity} from "react-admin-base";
 import {EntityEditor, PasswordInput} from 'react-admin-base-bootstrap';
-import {Breadcrumb} from 'react-admin-base-falcon';
+import {Breadcrumb} from 'react-admin-base-tabler';
 import {FormattedMessage} from "react-intl";
 import {Field} from "../../components/Field";
 import {useUser} from "../../providers/UserProvider";

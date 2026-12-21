@@ -1,5 +1,5 @@
 import React, {useCallback, useState} from 'react';
-import {Header} from 'react-admin-base-falcon';
+import {Header} from 'react-admin-base-tabler';
 import {Dropdown, DropdownItem, DropdownMenu, DropdownToggle} from "reactstrap";
 import {FormattedMessage} from "react-intl";
 import {Link} from "react-router-dom";

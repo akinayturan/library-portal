@@ -34,7 +34,7 @@
     "react-admin-base": "^0.9.8",
     "react-admin-base-bootstrap": "^0.9.27",
     "react-admin-base-ckeditor": "^0.3.2",
-    "react-admin-base-falcon": "^0.9.1",
+    "react-admin-base-tabler": "^0.1.10",
     "react-beautiful-dnd": "^13.1.1",
     "react-color": "^2.19.3",
     "react-currency-input-field": "^4.0.14",

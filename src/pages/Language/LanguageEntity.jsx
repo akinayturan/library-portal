@@ -3,7 +3,7 @@ import {Card, CardBody, CardHeader, Col, FormGroup, FormText, Input, Label, Row}
 import {useEntity, useFetch, useFreeFetch} from "react-admin-base";
 import {LanguageSelect} from "../../components/Selects";
 import {CheckBox, EntityEditor, SingleFilePicker} from "react-admin-base-bootstrap";
-import {Breadcrumb} from 'react-admin-base-falcon';
+import {Breadcrumb} from 'react-admin-base-tabler';
 import {Navigate, useParams} from 'react-router-dom';
 import {Field} from "../../components/Field";
 import {FormattedMessage} from "react-intl";

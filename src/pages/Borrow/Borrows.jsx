@@ -1,6 +1,6 @@
 import {ActionsColumn, Column, CRUD, CRUDActions, ExcelExportButton, IdColumn, RowRenderer} from 'react-admin-base-bootstrap';
 import { Col, FormGroup, Label, Row } from 'reactstrap';
-import {Breadcrumb} from 'react-admin-base-falcon';
+import {Breadcrumb} from 'react-admin-base-tabler';
 import BorrowEntity from "./BorrowEntity.jsx";
 import {FormattedMessage} from "react-intl";
 import {BookLabel, BookSelect, MemberLabel, MemberSelect} from '../../components/Selects.jsx';

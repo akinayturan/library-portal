@@ -1,5 +1,5 @@
 import React from 'react';
-import {Menu, MenuGroup, Sidebar} from 'react-admin-base-falcon';
+import {Menu, MenuGroup, Sidebar} from 'react-admin-base-tabler';
 import {FormattedMessage} from "react-intl";
 import {ACCOUNTANT, ADMIN, MANAGER, useCheckRole} from "./providers/UserProvider";
 

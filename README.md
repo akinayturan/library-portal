@@ -1,14 +1,15 @@
 # Library Portal
 
-Web administration portal for the Library application. It is a React 19 single-page application built with Vite and the `react-admin-base` component libraries, consuming the [library-backend](https://github.com/akinayturan/library-backend) REST API.
+Web administration portal for the Library application. It is a React 19 single-page application built with Vite and the `react-admin-base` component libraries, themed with [Tabler](https://tabler.io/), consuming the [library-backend](https://github.com/akinayturan/library-backend) REST API.
 
 ## Tech Stack
 
 - **React 19** + **React Router 7**
 - **Vite 8** with `@vitejs/plugin-react`
-- **react-admin-base**, **react-admin-base-bootstrap**, **react-admin-base-falcon**, **react-admin-base-ckeditor**
+- **react-admin-base**, **react-admin-base-bootstrap**, **react-admin-base-tabler**, **react-admin-base-ckeditor**
+- **Tabler** (`@tabler/core`) for the admin layout and light/dark themes
 - **react-intl** for internationalization
-- **CKEditor 5**, **Recharts**, **Prism**, **SweetAlert2**, **Bootstrap Icons**
+- **CKEditor 5**, **Recharts**, **Prism**, **SweetAlert2**, **Bootstrap Icons**, **Font Awesome**
 
 ## Requirements
 
